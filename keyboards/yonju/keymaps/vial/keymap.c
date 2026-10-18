@@ -1,0 +1,45 @@
+#include QMK_KEYBOARD_H
+
+#define XXX KC_NO
+
+#undef LAYOUT
+#define LAYOUT( \
+	k3C, k2C, k1C, k0C, k3B, k2B, k1B, k0B, k3A, k2A, k1A, k0A, k6C, k5C, k4C, k7B, k6B, k5B, k4B, k7A, k6A, k5A, k4A, k3F, k2F, k1F, k0F, k3E, k2E, k1E, k0E, k3D, k2D, k1D, k0D, k4F, k6E, k5E, k4E, k6D, k5D, k4D \
+) { \
+	{k0A, k0B, k0C, k0D, k0E, k0F}, \
+	{k1A, k1B, k1C, k1D, k1E, k1F}, \
+	{k2A, k2B, k2C, k2D, k2E, k2F}, \
+	{k3A, k3B, k3C, k3D, k3E, k3F}, \
+	{k4A, k4B, k4C, k4D, k4E, k4F}, \
+	{k5A, k5B, k5C, k5D, k5E, XXX}, \
+	{k6A, k6B, k6C, k6D, k6E, XXX}, \
+	{k7A, k7B, XXX, XXX, XXX, XXX} \
+}
+
+
+const uint16_t PROGMEM keymaps[DYNAMIC_KEYMAP_LAYER_COUNT][MATRIX_ROWS][MATRIX_COLS] = {
+	[0] = LAYOUT(
+		KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BACKSPACE,
+		KC_LEFT_CTRL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_ENTER,
+		KC_LEFT_SHIFT, KC_DELETE, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMMA, OSL(2), OSL(3),
+		KC_LANGUAGE_2, KC_LEFT_GUI, OSL(1),   KC_SPACE, KC_ESCAPE, KC_RIGHT_ALT, KC_LANGUAGE_1
+	),
+	[1] = LAYOUT(
+		KC_TRNS,  KC_PAUSE,    KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_SCROLL_LOCK,    KC_PAGE_UP,    KC_PAGE_DOWN,    KC_HOME,    KC_END,    KC_TRNS,
+		KC_RIGHT_CTRL, KC_PRINT_SCREEN,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_LEFT,    KC_DOWN,    KC_UP,    KC_RIGHT,    KC_TRNS,
+		KC_RIGHT_SHIFT, KC_INSERT, KC_APPLICATION, KC_F9,    KC_F10,    KC_F11,    KC_F12,    KC_TRNS,    KC_TRNS,    KC_TRNS, QK_LAYER_LOCK, KC_GLOBE,
+		KC_TRNS, KC_RIGHT_GUI, KC_NO,   KC_TRNS, KC_TRNS, KC_LEFT_ALT, KC_TRNS
+	),
+	[2] = LAYOUT(
+		KC_TRNS,  KC_GRAVE,    KC_1,    KC_2,    KC_3,    KC_4,    KC_TRNS,    KC_LEFT_BRACKET,    KC_RIGHT_BRACKET,    KC_BACKSLASH,    KC_TRNS,    KC_TRNS,
+		KC_TRNS, KC_TRNS,    KC_5,    KC_6,    KC_7,    KC_8,    KC_TRNS,    KC_SEMICOLON,    KC_QUOTE,    KC_TRNS,    KC_TRNS,
+		KC_TRNS, KC_TRNS, KC_TRNS,    KC_9,    KC_0,    KC_MINUS,    KC_EQUAL,    KC_DOT,    KC_SLASH,    KC_TRNS, KC_NO, KC_NO,
+		KC_TRNS, KC_TRNS, QK_LAYER_LOCK,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+	),
+	[3] = LAYOUT(
+		RSFT(KC_TAB),  RSFT(KC_GRAVE),    RSFT(KC_1),    RSFT(KC_2),    RSFT(KC_3),    RSFT(KC_4),    RSFT(KC_Y),    RSFT(KC_LEFT_BRACKET),    RSFT(KC_RIGHT_BRACKET),    RSFT(KC_BACKSLASH),    RSFT(KC_P),    RSFT(KC_BACKSPACE),
+		RSFT(KC_LEFT_CTRL), RSFT(KC_A),    RSFT(KC_5),    RSFT(KC_6),    RSFT(KC_7),    RSFT(KC_8),    RSFT(KC_H),    RSFT(KC_SEMICOLON),    RSFT(KC_QUOTE),    RSFT(KC_L),    RSFT(KC_ENTER),
+		RSFT(KC_LEFT_SHIFT), RSFT(KC_DELETE), RSFT(KC_Z),    RSFT(KC_9),    RSFT(KC_0),    RSFT(KC_MINUS),    RSFT(KC_EQUAL),    RSFT(KC_DOT),    RSFT(KC_SLASH),    RSFT(KC_COMMA), KC_NO, KC_NO,
+		RSFT(KC_LANGUAGE_2), RSFT(KC_LEFT_GUI), QK_LAYER_LOCK,   RSFT(KC_SPACE), RSFT(KC_ESCAPE), RSFT(KC_RIGHT_ALT), RSFT(KC_LANGUAGE_1)
+	),
+};

@@ -895,11 +895,15 @@ if (QS_oneshot_tap_toggle > 1) {
 #endif
 
 #ifndef NO_ACTION_ONESHOT
-    /* Usually key up event is kept/restored by store_or_get_action() over layer switching.
-     * But COMBO_ENABLE or REPEAT_KEY_ENABLE can disrupt the cover.
-     * record->keycode != 0 means combo or repeat key are in the action.
-     */
-    if (do_release_oneshot && !(get_oneshot_layer_state() & ONESHOT_PRESSED) && record->keycode != 0) {
+    if (do_release_oneshot && !(get_oneshot_layer_state() & ONESHOT_PRESSED)
+#if defined(COMBO_ENABLE) || defined(REPEAT_KEY_ENABLE)
+        /* Usually key up event is kept/restored by store_or_get_action() over layer switching.
+        * But COMBO_ENABLE or REPEAT_KEY_ENABLE can disrupt the cover.
+        * record->keycode != 0 means combo or repeat key are in the action.
+        */
+        && record->keycode != 0
+#endif
+    ) {
         record->event.pressed = false;
         layer_on(get_oneshot_layer());
         process_record(record);

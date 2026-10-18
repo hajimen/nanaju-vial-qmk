@@ -1,0 +1,28 @@
+{
+    "manufacturer": "DecentKeyboards",
+    "keyboard_name": "Yonju",
+    "maintainer": "DecentKeyboards",
+    "bootloader": "stm32-dfu",
+    "diode_direction": "ROW2COL",
+    "matrix_pins": {
+        "cols": ["B1", "B0", "A7", "A0", "B7", "B6"],
+        "rows": ["A6", "A5", "A4", "A3", "B5", "B4", "B3", "A15"]
+    },
+    "processor": "STM32L412",
+    "url": "http://",
+    "usb": {
+        "device_version": "0.0.1",
+        "pid": "0x8941",
+        "vid": "0xF055",
+        "max_power": 100
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [{"matrix": [0, 0], "x":0, "y":0}]
+        }
+    },
+    "build": {
+        "debounce_type": "asym_eager_defer_pk"
+    },
+    "debounce": 5
+}
