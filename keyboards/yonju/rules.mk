@@ -1,7 +1,7 @@
 MCU = STM32L412
 BOARD = rev20260826
 
-REV = 20260901
+REV = 20261225
 
 YONJU = full # "full" or "kvm"
 
